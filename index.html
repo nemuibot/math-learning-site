@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>まなびの数学 | 無料数学学習サイト</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --primary:#4f46e5;--primary-light:#818cf8;--primary-dark:#3730a3;
+      --secondary:#06b6d4;--bg:#f8fafc;--surface:#ffffff;--border:#e2e8f0;
+      --text:#1e293b;--text-muted:#64748b;--success:#10b981;--error:#ef4444;--warning:#f59e0b;
+    }
+    body{font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+    /* ── Header ── */
+    .header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;padding:.9rem 1.75rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.18);position:sticky;top:0;z-index:100}
+    .logo{display:flex;align-items:center;gap:.7rem;cursor:pointer;text-decoration:none;color:white}
+    .logo-icon{width:38px;height:38px;background:white;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+    .logo-text h1{font-size:1.3rem;font-weight:800;letter-spacing:.02em}
+    .logo-text p{font-size:.7rem;opacity:.8}
+    .header-score{background:rgba(255,255,255,.15);border-radius:12px;padding:.4rem .9rem;font-size:.82rem;text-align:center}
+    .header-score span{font-weight:700;font-size:1rem}
+    /* ── Layout ── */
+    .layout{display:flex;min-height:calc(100vh - 65px)}
+    /* ── Sidebar ── */
+    .sidebar{width:270px;background:var(--surface);border-right:1px solid var(--border);padding:1.25rem 0;overflow-y:auto;position:sticky;top:65px;height:calc(100vh - 65px);flex-shrink:0}
+    .sb-section{margin-bottom:.25rem}
+    .sb-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);padding:.6rem 1.4rem}
+    .sb-item{display:flex;align-items:center;gap:.65rem;padding:.6rem 1.4rem;cursor:pointer;transition:all .15s;font-size:.88rem;border-left:3px solid transparent;color:var(--text)}
+    .sb-item:hover{background:#f1f5f9;color:var(--primary)}
+    .sb-item.active{background:#eef2ff;color:var(--primary);border-left-color:var(--primary);font-weight:600}
+    .sb-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.82rem;background:#f1f5f9;flex-shrink:0}
+    .sb-item.active .sb-icon{background:var(--primary);color:white}
+    .sb-done{margin-left:auto;color:var(--success);font-size:.78rem}
+    /* ── Main ── */
+    .main{flex:1;padding:1.75rem 2rem;max-width:860px}
+    /* ── Home ── */
+    .hero{background:linear-gradient(135deg,#667eea,#764ba2);border-radius:20px;color:white;padding:2.5rem;margin-bottom:1.75rem;text-align:center}
+    .hero h2{font-size:2rem;font-weight:800;margin-bottom:.6rem}
+    .hero p{font-size:1rem;opacity:.9;max-width:480px;margin:0 auto 1.4rem}
+    .hero-btn{background:white;color:#764ba2;border:none;padding:.8rem 2rem;border-radius:50px;font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
+    .hero-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+    .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:1rem;margin-bottom:1.75rem}
+    .home-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.35rem;cursor:pointer;transition:all .2s}
+    .home-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.08);border-color:var(--primary-light)}
+    .hc-icon{font-size:1.9rem;margin-bottom:.6rem}
+    .hc-title{font-weight:700;font-size:.95rem;margin-bottom:.25rem}
+    .hc-desc{font-size:.78rem;color:var(--text-muted)}
+    .hc-level{display:inline-block;margin-top:.6rem;font-size:.68rem;padding:.2rem .6rem;border-radius:20px;background:#eef2ff;color:var(--primary);font-weight:600}
+    /* ── Topic page ── */
+    .breadcrumb{font-size:.78rem;color:var(--text-muted);margin-bottom:.5rem}
+    .breadcrumb span{cursor:pointer}.breadcrumb span:hover{color:var(--primary)}
+    .topic-title{font-size:1.9rem;font-weight:800;margin-bottom:.6rem}
+    .topic-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .badge{display:inline-flex;align-items:center;font-size:.72rem;padding:.28rem .7rem;border-radius:20px;font-weight:600}
+    .badge-level{background:#eef2ff;color:var(--primary)}
+    .badge-time{background:#f0fdf4;color:#15803d}
+    .badge-q{background:#fff7ed;color:#c2410c}
+    /* ── Sections ── */
+    .section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin-bottom:1.25rem}
+    .section-title{font-size:1.08rem;font-weight:700;margin-bottom:1.1rem;color:var(--primary-dark);display:flex;align-items:center;gap:.5rem}
+    .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+    p{margin-bottom:.7rem;line-height:1.85}
+    .math-block{background:#f8fafc;border-left:4px solid var(--primary);padding:1.1rem 1.4rem;border-radius:0 8px 8px 0;margin:.9rem 0;overflow-x:auto;font-size:.95rem}
+    .def-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px;padding:1.1rem;margin:.9rem 0}
+    .def-box-title{font-weight:700;color:#1d4ed8;margin-bottom:.45rem;font-size:.87rem}
+    .ex-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:1.1rem;margin:.9rem 0}
+    .ex-box-title{font-weight:700;color:#15803d;margin-bottom:.45rem;font-size:.87rem}
+    .warn-box{background:#fffbeb;border:1px solid #fde68a;border-radius:11px;padding:1.1rem;margin:.9rem 0}
+    .warn-box-title{font-weight:700;color:#b45309;margin-bottom:.45rem;font-size:.87rem}
+    /* ── Problems ── */
+    .problem-card{border:1px solid var(--border);border-radius:12px;padding:1.35rem;margin-bottom:.9rem;transition:border-color .2s,background .2s}
+    .problem-card.correct{border-color:var(--success);background:#f0fdf4}
+    .problem-card.wrong{border-color:var(--error);background:#fef2f2}
+    .prob-num{font-size:.72rem;font-weight:700;color:var(--text-muted);margin-bottom:.4rem}
+    .prob-text{font-size:.93rem;margin-bottom:.9rem;line-height:1.85}
+    .choices{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.75rem}
+    .choice-btn{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:8px;background:white;cursor:pointer;font-size:.88rem;transition:all .15s;text-align:left;font-family:inherit}
+    .choice-btn:hover:not(:disabled){border-color:var(--primary-light);background:#eef2ff}
+    .choice-btn.sel-ok{border-color:var(--success);background:#dcfce7;color:#166534}
+    .choice-btn.sel-ng{border-color:var(--error);background:#fee2e2;color:#991b1b}
+    .choice-btn.show-ok{border-color:var(--success);background:#dcfce7;color:#166534}
+    .choice-marker{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+    .ans-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.65rem;flex-wrap:wrap}
+    .ans-input{flex:1;max-width:180px;padding:.6rem .9rem;border:1px solid var(--border);border-radius:8px;font-size:.93rem;font-family:inherit;transition:border-color .15s}
+    .ans-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+    .ans-input.ok{border-color:var(--success);background:#f0fdf4}
+    .ans-input.ng{border-color:var(--error);background:#fef2f2}
+    .submit-btn{padding:.6rem 1.15rem;background:var(--primary);color:white;border:none;border-radius:8px;font-size:.84rem;font-weight:600;cursor:pointer;transition:background .15s;font-family:inherit}
+    .submit-btn:hover:not(:disabled){background:var(--primary-dark)}
+    .submit-btn:disabled{opacity:.5;cursor:default}
+    .feedback{font-size:.83rem;font-weight:600;padding:.3rem 0}
+    .feedback.ok{color:var(--success)}.feedback.ng{color:var(--error)}
+    .exp-toggle{font-size:.78rem;color:var(--primary);cursor:pointer;border:none;background:none;padding:0;text-decoration:underline;margin-top:.2rem;font-family:inherit}
+    .exp-body{margin-top:.65rem;padding:.9rem;background:#f8fafc;border-radius:8px;font-size:.84rem;line-height:1.85;display:none}
+    .exp-body.on{display:block}
+    /* ── Progress ── */
+    .prog-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1.25rem}
+    .prog-label{font-size:.82rem;font-weight:600;color:var(--text-muted);margin-bottom:.6rem;display:flex;justify-content:space-between}
+    .prog-track{background:#f1f5f9;border-radius:50px;height:9px;overflow:hidden}
+    .prog-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:50px;transition:width .5s ease}
+    /* ── Score summary ── */
+    .score-sum{text-align:center;padding:2rem;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:16px;color:white;margin-top:1.25rem}
+    .score-emoji{font-size:2.8rem;margin-bottom:.4rem}
+    .score-num{font-size:2.4rem;font-weight:800}
+    .score-lbl{font-size:.88rem;opacity:.9;margin-bottom:1.2rem}
+    .retry-btn{background:white;color:#764ba2;border:none;padding:.7rem 2rem;border-radius:50px;font-size:.88rem;font-weight:700;cursor:pointer;transition:transform .2s;font-family:inherit}
+    .retry-btn:hover{transform:translateY(-2px)}
+    /* ── Graph canvas ── */
+    .graph-wrap{text-align:center;margin:1rem 0}
+    .graph-wrap canvas{border:1px solid var(--border);border-radius:8px;max-width:100%}
+    /* ── Responsive ── */
+    @media(max-width:768px){
+      .sidebar{display:none}
+      .main{padding:1rem}
+      .hero{padding:2rem 1.25rem}
+      .hero h2{font-size:1.5rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <a class="logo" onclick="showHome()">
+    <div class="logo-icon">📐</div>
+    <div class="logo-text">
+      <h1>まなびの数学</h1>
+      <p>無料数学学習サイト</p>
+    </div>
+  </a>
+  <div class="header-score">
+    正解数 <span id="hdr-score">0</span> / <span id="hdr-total">0</span>
+  </div>
+</header>
+
+<!-- ===== LAYOUT ===== -->
+<div class="layout">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">📘 中学数学</div>
+      <div class="sb-item" id="nav-linear" onclick="showTopic('linear')">
+        <div class="sb-icon">①</div>一次方程式
+        <span class="sb-done" id="done-linear" style="display:none">✓</span>
+      </div>
+      <div class="sb-item" id="nav-simultaneous" onclick="showTopic('simultaneous')">
+        <div class="sb-icon">②</div>連立方程式
+        <span class="sb-done" id="done-simultaneous" style="display:none">✓</span>
+      </div>
+      <div class="sb-item" id="nav-quadratic-eq" onclick="showTopic('quadratic-eq')">
+        <div class="sb-icon">③</div>二次方程式
+        <span class="sb-done" id="done-quadratic-eq" style="display:none">✓</span>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">📗 高校数学</div>
+      <div class="sb-item" id="nav-quadratic-fn" onclick="showTopic('quadratic-fn')">
+        <div class="sb-icon">④</div>二次関数
+        <span class="sb-done" id="done-quadratic-fn" style="display:none">✓</span>
+      </div>
+      <div class="sb-item" id="nav-trig" onclick="showTopic('trig')">
+        <div class="sb-icon">⑤</div>三角関数
+        <span class="sb-done" id="done-trig" style="display:none">✓</span>
+      </div>
+      <div class="sb-item" id="nav-sequence" onclick="showTopic('sequence')">
+        <div class="sb-icon">⑥</div>数列
+        <span class="sb-done" id="done-sequence" style="display:none">✓</span>
+      </div>
+      <div class="sb-item" id="nav-diff" onclick="showTopic('diff')">
+        <div class="sb-icon">⑦</div>微分
+        <span class="sb-done" id="done-diff" style="display:none">✓</span>
+      </div>
+      <div class="sb-item" id="nav-integral" onclick="showTopic('integral')">
+        <div class="sb-icon">⑧</div>積分
+        <span class="sb-done" id="done-integral" style="display:none">✓</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main" id="main-content">
+    <!-- filled by JS -->
+  </main>
+</div>
+
+<script>
+// ===== STATE =====
+const state = {
+  correctTotal: 0,
+  attemptTotal: 0,
+  topicsDone: {},
+  // per topic: { answered: {qIndex: bool}, done: false }
+  topicState: {}
+};
+
+function getTS(tid) {
+  if (!state.topicState[tid]) state.topicState[tid] = { answered: {}, score: 0, total: 0 };
+  return state.topicState[tid];
+}
+
+function updateHeader() {
+  document.getElementById('hdr-score').textContent = state.correctTotal;
+  document.getElementById('hdr-total').textContent = state.attemptTotal;
+}
+
+// ===== TOPICS DATA =====
+const topics = {
+  // ─── 一次方程式 ───
+  'linear': {
+    title: '一次方程式',
+    icon: '①',
+    level: '中学1年',
+    time: '約20分',
+    description: '方程式の基本的な解き方を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p><strong>方程式</strong>とは、未知数（文字）を含む等式のことです。一次方程式は、その未知数の最高次数が1の方程式です。</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 一次方程式の基本形</div>
+          <p>\\( ax = b \\quad (a \\neq 0) \\)</p>
+          <p>両辺を \\(a\\) で割ると \\( x = \\dfrac{b}{a} \\)</p>
+        </div>
+        <p>方程式を解くポイントは、<strong>等式の性質</strong>を使って \\(x\\) を一方に集めることです。</p>
+        <div class="math-block">
+          <strong>等式の性質</strong><br>
+          ① 両辺に同じ数を足しても等式は成り立つ<br>
+          ② 両辺から同じ数を引いても等式は成り立つ<br>
+          ③ 両辺に同じ数をかけても等式は成り立つ<br>
+          ④ 両辺を同じ数（≠0）で割っても等式は成り立つ
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 例題 1</div>
+          <p>\\( 3x - 5 = 7 \\) を解け。</p>
+          <p><strong>解法：</strong></p>
+          <p>両辺に 5 を足す： \\( 3x = 12 \\)</p>
+          <p>両辺を 3 で割る： \\( x = 4 \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 例題 2（移項）</div>
+          <p>\\( 2x + 3 = x - 1 \\) を解け。</p>
+          <p><strong>解法：</strong></p>
+          <p>\\(x\\) の項を左辺に、数を右辺に移項する：<br>
+          \\( 2x - x = -1 - 3 \\)</p>
+          <p>\\( x = -4 \\)</p>
+        </div>
+        <div class="warn-box">
+          <div class="warn-box-title">⚠️ 移項のルール</div>
+          <p>等式の一方の辺の項を他方の辺に移すとき、<strong>符号が変わります</strong>。<br>
+          \\( +3 \\) を移項すると \\( -3 \\)、\\( -5 \\) を移項すると \\( +5 \\)</p>
+        </div>
+      </div>`,
+    problems: [
+      { type: 'fill', text: '\\( 2x + 4 = 10 \\) を解け。\\( x = \\) ?', answer: '3', explanation: '両辺から4を引くと \\(2x=6\\)、両辺を2で割ると \\(x=3\\)' },
+      { type: 'choice', text: '\\( 5x - 3 = 2x + 9 \\) を解け。', choices: ['\\(x=2\\)', '\\(x=4\\)', '\\(x=6\\)', '\\(x=-2\\)'], answer: 1, explanation: '移項すると \\(3x=12\\)、よって \\(x=4\\)' },
+      { type: 'fill', text: '\\( -3x + 8 = -1 \\) を解け。\\( x = \\) ?', answer: '3', explanation: '\\(-3x = -9\\)、両辺を \\(-3\\) で割ると \\(x=3\\)' },
+      { type: 'choice', text: '\\( \\dfrac{x}{2} + 1 = 4 \\) を解け。', choices: ['\\(x=3\\)', '\\(x=6\\)', '\\(x=8\\)', '\\(x=10\\)'], answer: 1, explanation: '\\(\\frac{x}{2}=3\\)、両辺を2倍して \\(x=6\\)' },
+      { type: 'fill', text: '\\( 4(x-2) = 3x + 1 \\) を解け。\\( x = \\) ?', answer: '9', explanation: '展開すると \\(4x-8=3x+1\\)、移項すると \\(x=9\\)' },
+    ]
+  },
+
+  // ─── 連立方程式 ───
+  'simultaneous': {
+    title: '連立方程式',
+    icon: '②',
+    level: '中学2年',
+    time: '約25分',
+    description: '2つの文字を含む方程式を同時に解く方法を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p><strong>連立方程式</strong>とは、2つ以上の方程式を組み合わせて、すべての方程式を同時に満たす解を求めるものです。</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 2つの解き方</div>
+          <p><strong>①加減法：</strong> 2つの式を足す・引くことで一方の文字を消去する</p>
+          <p><strong>②代入法：</strong> 一方の式から文字を求め、他方の式に代入する</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 加減法の例</div>
+          <p>\\(\\begin{cases} 2x + y = 7 \\\\ x - y = 2 \\end{cases}\\)</p>
+          <p>2式を足す：\\( 3x = 9 \\quad \\Rightarrow \\quad x = 3 \\)</p>
+          <p>1式に代入：\\( 6 + y = 7 \\quad \\Rightarrow \\quad y = 1 \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 代入法の例</div>
+          <p>\\(\\begin{cases} y = 2x - 1 \\\\ 3x + 2y = 13 \\end{cases}\\)</p>
+          <p>①を②に代入：\\( 3x + 2(2x-1) = 13 \\)</p>
+          <p>\\( 7x = 15 \\quad \\Rightarrow \\quad x = \\dfrac{15}{7} \\) …（整数にならない例もある）</p>
+          <p>整数解の例：\\(y=2x-1\\) を \\(x+y=5\\) に代入 → \\(x + 2x -1 = 5\\) → \\(x=2, y=3\\)</p>
+        </div>
+      </div>`,
+    problems: [
+      { type: 'choice', text: '\\(\\begin{cases} x+y=5 \\\\ x-y=1 \\end{cases}\\) の解は？', choices: ['\\(x=3,\\ y=2\\)', '\\(x=4,\\ y=1\\)', '\\(x=2,\\ y=3\\)', '\\(x=1,\\ y=4\\)'], answer: 0, explanation: '加減法：2式を足して \\(2x=6\\Rightarrow x=3\\)、引いて \\(y=2\\)' },
+      { type: 'fill', text: '\\(\\begin{cases} 2x+y=11 \\\\ x+y=7 \\end{cases}\\) のとき \\(x=\\) ?', answer: '4', explanation: '引き算すると \\(x=4\\)' },
+      { type: 'choice', text: '\\(\\begin{cases} 3x-2y=1 \\\\ x+y=7 \\end{cases}\\) の \\(y\\) の値は？', choices: ['\\(y=4\\)', '\\(y=5\\)', '\\(y=3\\)', '\\(y=6\\)'], answer: 0, explanation: '\\(x=7-y\\) を代入して \\(3(7-y)-2y=1\\Rightarrow 21-5y=1\\Rightarrow y=4\\)' },
+      { type: 'fill', text: '\\(\\begin{cases} x+2y=8 \\\\ 2x-y=1 \\end{cases}\\) のとき \\(x+y=\\) ?', answer: '5', explanation: '解くと \\(x=2,y=3\\)、よって \\(x+y=5\\)' },
+    ]
+  },
+
+  // ─── 二次方程式 ───
+  'quadratic-eq': {
+    title: '二次方程式',
+    icon: '③',
+    level: '中学3年',
+    time: '約30分',
+    description: '因数分解・解の公式を使った二次方程式の解き方を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p><strong>二次方程式</strong>とは \\( ax^2 + bx + c = 0 \\;(a\\neq0) \\) の形の方程式です。</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 解き方3つ</div>
+          <p><strong>①因数分解：</strong> 左辺を積に分解して、各因数 ＝ 0 とする</p>
+          <p><strong>②平方完成：</strong> \\((x+p)^2 = q\\) の形に変形する</p>
+          <p><strong>③解の公式：</strong> \\( x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 因数分解の例</div>
+          <p>\\( x^2 + 5x + 6 = 0 \\)</p>
+          <p>\\( (x+2)(x+3) = 0 \\)</p>
+          <p>\\( x = -2 \\text{ または } x = -3 \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 解の公式の例</div>
+          <p>\\( 2x^2 - 5x + 1 = 0 \\)</p>
+          <p>\\( x = \\dfrac{5 \\pm \\sqrt{25-8}}{4} = \\dfrac{5 \\pm \\sqrt{17}}{4} \\)</p>
+        </div>
+        <div class="math-block">
+          <strong>判別式 \\(D = b^2 - 4ac\\)</strong><br>
+          \\(D > 0\\)：異なる2つの実数解<br>
+          \\(D = 0\\)：重解（1つの実数解）<br>
+          \\(D < 0\\)：実数解なし（虚数解）
+        </div>
+      </div>`,
+    problems: [
+      { type: 'choice', text: '\\( x^2 - 5x + 6 = 0 \\) の解は？', choices: ['\\(x=2,3\\)', '\\(x=-2,-3\\)', '\\(x=1,6\\)', '\\(x=-1,6\\)'], answer: 0, explanation: '\\((x-2)(x-3)=0\\) より \\(x=2\\) または \\(x=3\\)' },
+      { type: 'fill', text: '\\( x^2 - 9 = 0 \\) の正の解を求めよ。\\( x = \\) ?', answer: '3', explanation: '\\((x-3)(x+3)=0\\) より \\(x=\\pm3\\)。正の解は \\(x=3\\)' },
+      { type: 'choice', text: '\\( x^2 + 6x + 9 = 0 \\) の解は？（重解）', choices: ['\\(x=-3\\)', '\\(x=3\\)', '\\(x=\\pm3\\)', '\\(x=0,-6\\)'], answer: 0, explanation: '\\((x+3)^2=0\\) より \\(x=-3\\)（重解）' },
+      { type: 'fill', text: '\\( x^2 - 2x - 8 = 0 \\) の大きい方の解を求めよ。\\( x = \\) ?', answer: '4', explanation: '\\((x-4)(x+2)=0\\) より \\(x=4\\) または \\(x=-2\\)。大きい方は \\(x=4\\)' },
+      { type: 'choice', text: '\\( 2x^2 - 3x - 2 = 0 \\) を解け。', choices: ['\\(x=2,\\ -\\frac{1}{2}\\)', '\\(x=-2,\\ \\frac{1}{2}\\)', '\\(x=1,\\ -2\\)', '\\(x=3,\\ -\\frac{2}{3}\\)'], answer: 0, explanation: '\\((2x+1)(x-2)=0\\) より \\(x=2\\) または \\(x=-\\frac{1}{2}\\)' },
+    ]
+  },
+
+  // ─── 二次関数 ───
+  'quadratic-fn': {
+    title: '二次関数',
+    icon: '④',
+    level: '高校1年',
+    time: '約30分',
+    description: '二次関数のグラフ（放物線）・頂点・変換を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p><strong>二次関数</strong> \\( y = ax^2 + bx + c \\;(a \\neq 0) \\) のグラフは<strong>放物線</strong>と呼ばれます。</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 基本形と標準形</div>
+          <p><strong>基本形：</strong> \\( y = ax^2 \\)</p>
+          <p><strong>標準形（頂点が \\((p,q)\\)）：</strong> \\( y = a(x-p)^2 + q \\)</p>
+          <p>・\\(a > 0\\) のとき放物線は<strong>下に凸</strong>（上に開く）</p>
+          <p>・\\(a < 0\\) のとき放物線は<strong>上に凸</strong>（下に開く）</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 平方完成の例</div>
+          <p>\\( y = x^2 - 4x + 7 \\) を標準形に変形する</p>
+          <p>\\( y = (x^2 - 4x + 4) - 4 + 7 \\)</p>
+          <p>\\( y = (x - 2)^2 + 3 \\)</p>
+          <p>→ 頂点は \\((2,\\ 3)\\)、軸は \\(x = 2\\)</p>
+        </div>
+        <div class="graph-wrap">
+          <canvas id="graph-qfn" width="400" height="280"></canvas>
+        </div>
+        <p style="text-align:center;font-size:.78rem;color:var(--text-muted)">\\(y=(x-2)^2+3\\) のグラフ</p>
+        <div class="math-block">
+          <strong>最大・最小</strong><br>
+          \\(a > 0\\) → \\(x=p\\) のとき<strong>最小値</strong> \\(q\\)<br>
+          \\(a < 0\\) → \\(x=p\\) のとき<strong>最大値</strong> \\(q\\)
+        </div>
+      </div>`,
+    problems: [
+      { type: 'choice', text: '\\( y = (x-3)^2 + 5 \\) の頂点の座標は？', choices: ['\\((3,\\ 5)\\)', '\\((-3,\\ 5)\\)', '\\((3,\\ -5)\\)', '\\((5,\\ 3)\\)'], answer: 0, explanation: '標準形 \\(y=a(x-p)^2+q\\) で頂点は \\((p,q)=(3,5)\\)' },
+      { type: 'fill', text: '\\( y = x^2 - 6x + 11 \\) を平方完成したとき、頂点の \\(x\\) 座標は？', answer: '3', explanation: '\\(y=(x-3)^2+2\\) より頂点は \\((3,2)\\)' },
+      { type: 'choice', text: '\\( y = -2(x-1)^2 + 8 \\) の最大値は？', choices: ['\\(8\\)', '\\(-2\\)', '\\(1\\)', '\\(6\\)'], answer: 0, explanation: '\\(a=-2<0\\) なので \\(x=1\\) で最大値 \\(8\\)' },
+      { type: 'fill', text: '\\( y = 2x^2 - 4x + 5 \\) の最小値は？', answer: '3', explanation: '平方完成すると \\(y=2(x-1)^2+3\\)。\\(a=2>0\\) で最小値は \\(3\\)' },
+      { type: 'choice', text: '放物線 \\(y=x^2+2x-3\\) の軸の方程式は？', choices: ['\\(x=-1\\)', '\\(x=1\\)', '\\(x=2\\)', '\\(x=-2\\)'], answer: 0, explanation: '\\(y=(x+1)^2-4\\) より軸は \\(x=-1\\)' },
+    ]
+  },
+
+  // ─── 三角関数 ───
+  'trig': {
+    title: '三角関数',
+    icon: '⑤',
+    level: '高校2年',
+    time: '約35分',
+    description: 'sin・cos・tanの定義と基本的な公式を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p>単位円（半径1の円）上の点 \\(P(x, y)\\) と原点を結ぶ線が \\(x\\) 軸となす角を \\(\\theta\\) とすると：</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 三角関数の定義</div>
+          <p>\\( \\sin\\theta = y, \\quad \\cos\\theta = x, \\quad \\tan\\theta = \\dfrac{y}{x} \\)</p>
+        </div>
+        <div class="math-block">
+          <strong>主な角の値</strong><br>
+          \\[\\begin{array}{c|c|c|c}
+          \\theta & 0° & 30° & 45° & 60° & 90° \\\\\\hline
+          \\sin & 0 & \\frac{1}{2} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{2} & 1 \\\\\\hline
+          \\cos & 1 & \\frac{\\sqrt{3}}{2} & \\frac{\\sqrt{2}}{2} & \\frac{1}{2} & 0 \\\\\\hline
+          \\tan & 0 & \\frac{1}{\\sqrt{3}} & 1 & \\sqrt{3} & \\text{未定義}
+          \\end{array}\\]
+        </div>
+        <div class="def-box">
+          <div class="def-box-title">📌 重要な公式</div>
+          <p>① 三平方の関係： \\( \\sin^2\\theta + \\cos^2\\theta = 1 \\)</p>
+          <p>② \\( \\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} \\)</p>
+          <p>③ 加法定理： \\( \\sin(\\alpha+\\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 例題</div>
+          <p>\\( \\sin\\theta = \\dfrac{1}{2} \\;(0° \\leq \\theta \\leq 180°) \\) のとき \\(\\theta\\) を求めよ。</p>
+          <p><strong>解：</strong> \\( \\theta = 30°,\\ 150° \\)</p>
+        </div>
+      </div>`,
+    problems: [
+      { type: 'choice', text: '\\( \\sin 60° \\) の値は？', choices: ['\\(\\dfrac{\\sqrt{3}}{2}\\)', '\\(\\dfrac{1}{2}\\)', '\\(\\dfrac{\\sqrt{2}}{2}\\)', '\\(1\\)'], answer: 0, explanation: '\\(\\sin60°=\\frac{\\sqrt{3}}{2}\\) は基本値として覚えましょう' },
+      { type: 'choice', text: '\\( \\cos 45° \\) の値は？', choices: ['\\(\\dfrac{\\sqrt{2}}{2}\\)', '\\(\\dfrac{\\sqrt{3}}{2}\\)', '\\(\\dfrac{1}{2}\\)', '\\(1\\)'], answer: 0, explanation: '\\(\\cos45°=\\frac{\\sqrt{2}}{2}\\)' },
+      { type: 'fill', text: '\\( \\sin^2 30° + \\cos^2 30° = \\) ?', answer: '1', explanation: '三平方の関係 \\(\\sin^2\\theta+\\cos^2\\theta=1\\) はすべての角で成立' },
+      { type: 'choice', text: '\\( \\tan 30° \\) の値は？', choices: ['\\(\\dfrac{1}{\\sqrt{3}}\\)', '\\(\\sqrt{3}\\)', '\\(1\\)', '\\(\\dfrac{\\sqrt{3}}{2}\\)'], answer: 0, explanation: '\\(\\tan30°=\\frac{\\sin30°}{\\cos30°}=\\frac{1/2}{\\sqrt{3}/2}=\\frac{1}{\\sqrt{3}}\\)' },
+      { type: 'choice', text: '\\(0°\\leq\\theta\\leq180°\\) で \\(\\cos\\theta = -\\dfrac{1}{2}\\) のとき \\(\\theta\\) は？', choices: ['\\(120°\\)', '\\(60°\\)', '\\(150°\\)', '\\(90°\\)'], answer: 0, explanation: '\\(\\cos120°=-\\frac{1}{2}\\)。第2象限の角' },
+    ]
+  },
+
+  // ─── 数列 ───
+  'sequence': {
+    title: '数列',
+    icon: '⑥',
+    level: '高校2年',
+    time: '約30分',
+    description: '等差数列・等比数列の一般項と和の公式を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p><strong>数列</strong>とは数を一定の順序で並べたものです。各数を<strong>項</strong>と呼びます。</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 等差数列</div>
+          <p>隣り合う項の差（公差）が一定の数列</p>
+          <p>一般項： \\( a_n = a_1 + (n-1)d \\)</p>
+          <p>和： \\( S_n = \\dfrac{n}{2}(a_1 + a_n) = \\dfrac{n}{2}\\{2a_1 + (n-1)d\\} \\)</p>
+        </div>
+        <div class="def-box">
+          <div class="def-box-title">📌 等比数列</div>
+          <p>隣り合う項の比（公比）が一定の数列</p>
+          <p>一般項： \\( a_n = a_1 \\cdot r^{n-1} \\)</p>
+          <p>和： \\( S_n = \\dfrac{a_1(1-r^n)}{1-r} \\;(r\\neq1) \\quad\\text{または}\\quad S_n = na_1\\;(r=1) \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 例題（等差）</div>
+          <p>初項3、公差4の等差数列の第10項と最初の10項の和を求めよ。</p>
+          <p>\\( a_{10} = 3 + (10-1)\\times4 = 39 \\)</p>
+          <p>\\( S_{10} = \\dfrac{10}{2}(3+39) = 210 \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 例題（等比）</div>
+          <p>初項2、公比3の等比数列の第5項を求めよ。</p>
+          <p>\\( a_5 = 2 \\times 3^4 = 2 \\times 81 = 162 \\)</p>
+        </div>
+      </div>`,
+    problems: [
+      { type: 'fill', text: '初項 2、公差 5 の等差数列の第8項は？', answer: '37', explanation: '\\(a_8=2+(8-1)\\times5=2+35=37\\)' },
+      { type: 'choice', text: '等差数列 1, 4, 7, 10, … の第20項は？', choices: ['\\(58\\)', '\\(55\\)', '\\(61\\)', '\\(57\\)'], answer: 0, explanation: '初項1、公差3。\\(a_{20}=1+(20-1)\\times3=58\\)' },
+      { type: 'fill', text: '初項 1、公差 2 の等差数列の最初の10項の和は？', answer: '100', explanation: '\\(a_{10}=19\\)。\\(S_{10}=\\frac{10}{2}(1+19)=100\\)' },
+      { type: 'choice', text: '初項 3、公比 2 の等比数列の第6項は？', choices: ['\\(96\\)', '\\(48\\)', '\\(192\\)', '\\(64\\)'], answer: 0, explanation: '\\(a_6=3\\times2^5=3\\times32=96\\)' },
+      { type: 'fill', text: '等比数列 1, 3, 9, 27, … の最初の5項の和は？', answer: '121', explanation: '初項1、公比3。\\(S_5=\\frac{1(3^5-1)}{3-1}=\\frac{242}{2}=121\\)' },
+    ]
+  },
+
+  // ─── 微分 ───
+  'diff': {
+    title: '微分',
+    icon: '⑦',
+    level: '高校3年',
+    time: '約40分',
+    description: '導関数の定義と微分の計算規則を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p><strong>微分</strong>とは関数の変化の割合（傾き）を求める操作です。</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 導関数の定義</div>
+          <p>\\( f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h} \\)</p>
+        </div>
+        <div class="math-block">
+          <strong>基本的な微分公式</strong><br>
+          \\( (x^n)' = nx^{n-1} \\)<br>
+          \\( (cf(x))' = cf'(x) \\)<br>
+          \\( (f(x)+g(x))' = f'(x)+g'(x) \\)<br>
+          \\( (\\sin x)' = \\cos x \\)<br>
+          \\( (\\cos x)' = -\\sin x \\)<br>
+          \\( (e^x)' = e^x \\)
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 例題</div>
+          <p>\\( f(x) = 3x^3 - 2x^2 + 5x - 1 \\) を微分せよ。</p>
+          <p>\\( f'(x) = 9x^2 - 4x + 5 \\)</p>
+        </div>
+        <div class="warn-box">
+          <div class="warn-box-title">⚠️ よく使う応用</div>
+          <p>点 \\((a, f(a))\\) における接線の傾きは \\(f'(a)\\)</p>
+          <p>\\(f'(x)>0\\) なら増加、\\(f'(x)<0\\) なら減少</p>
+          <p>\\(f'(a)=0\\) なら \\(x=a\\) で極値の候補</p>
+        </div>
+      </div>`,
+    problems: [
+      { type: 'choice', text: '\\( f(x) = x^4 \\) のとき \\( f\'(x) \\) は？', choices: ['\\(4x^3\\)', '\\(x^3\\)', '\\(4x^4\\)', '\\(3x^3\\)'], answer: 0, explanation: '\\((x^n)\'=nx^{n-1}\\) より \\((x^4)\'=4x^3\\)' },
+      { type: 'fill', text: '\\( f(x) = 5x^2 - 3x \\) のとき \\( f\'(2) = \\) ?', answer: '17', explanation: '\\(f\'(x)=10x-3\\)、\\(f\'(2)=20-3=17\\)' },
+      { type: 'choice', text: '\\( y = x^3 - 6x^2 + 9x \\) の \\(y\' = 0\\) を満たす \\(x\\) は？', choices: ['\\(x=1,\\ 3\\)', '\\(x=0,\\ 3\\)', '\\(x=2,\\ 4\\)', '\\(x=1,\\ 2\\)'], answer: 0, explanation: '\\(y\'=3x^2-12x+9=3(x-1)(x-3)=0\\)' },
+      { type: 'fill', text: '\\( f(x) = 2x^3 \\) のとき \\( f\'(x) = \\) ? (答えは \\(ax^b\\) の形で \\(a\\) の値を答えよ)', answer: '6', explanation: '\\((2x^3)\'=6x^2\\)。係数は6' },
+      { type: 'choice', text: '\\( f(x) = \\sin x \\) の \\( x=0 \\) における微分係数 \\(f\'(0)\\) は？', choices: ['\\(1\\)', '\\(0\\)', '\\(-1\\)', '\\(\\infty\\)'], answer: 0, explanation: '\\((\\sin x)\'=\\cos x\\)、\\(\\cos0=1\\)' },
+    ]
+  },
+
+  // ─── 積分 ───
+  'integral': {
+    title: '積分',
+    icon: '⑧',
+    level: '高校3年',
+    time: '約40分',
+    description: '不定積分・定積分の計算方法と面積への応用を学びます。',
+    content: `
+      <div class="section">
+        <div class="section-title">📖 解説</div>
+        <p><strong>積分</strong>は微分の逆操作です。</p>
+        <div class="def-box">
+          <div class="def-box-title">📌 不定積分</div>
+          <p>\\( \\int x^n \\, dx = \\dfrac{x^{n+1}}{n+1} + C \\quad (n \\neq -1) \\)</p>
+          <p>（\\(C\\) は積分定数）</p>
+        </div>
+        <div class="def-box">
+          <div class="def-box-title">📌 定積分</div>
+          <p>\\( \\int_a^b f(x)\\,dx = [F(x)]_a^b = F(b) - F(a) \\)</p>
+          <p>（\\(F(x)\\) は \\(f(x)\\) の原始関数）</p>
+        </div>
+        <div class="math-block">
+          <strong>基本的な積分公式</strong><br>
+          \\( \\int x^n dx = \\dfrac{x^{n+1}}{n+1} + C \\)<br>
+          \\( \\int \\cos x\\, dx = \\sin x + C \\)<br>
+          \\( \\int \\sin x\\, dx = -\\cos x + C \\)<br>
+          \\( \\int e^x dx = e^x + C \\)
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 定積分の例</div>
+          <p>\\( \\displaystyle\\int_0^2 (3x^2 + 1)\\,dx \\)</p>
+          <p>\\( = \\Big[x^3 + x\\Big]_0^2 = (8+2)-(0+0) = 10 \\)</p>
+        </div>
+        <div class="ex-box">
+          <div class="ex-box-title">✏️ 面積への応用</div>
+          <p>\\(f(x) \\geq 0\\) のとき \\(y=f(x)\\) と \\(x\\) 軸の間の面積：</p>
+          <p>\\( S = \\displaystyle\\int_a^b f(x)\\,dx \\)</p>
+        </div>
+      </div>`,
+    problems: [
+      { type: 'choice', text: '\\( \\int x^3\\,dx \\) は？（積分定数 \\(C\\) を含む）', choices: ['\\(\\dfrac{x^4}{4}+C\\)', '\\(3x^2+C\\)', '\\(x^4+C\\)', '\\(\\dfrac{x^3}{3}+C\\)'], answer: 0, explanation: '\\(\\int x^n dx=\\frac{x^{n+1}}{n+1}+C\\) に \\(n=3\\) を代入' },
+      { type: 'fill', text: '\\( \\displaystyle\\int_1^3 2x\\,dx = \\) ?', answer: '8', explanation: '\\([x^2]_1^3=9-1=8\\)' },
+      { type: 'choice', text: '\\( \\displaystyle\\int_0^1 (x^2+x)\\,dx \\) の値は？', choices: ['\\(\\dfrac{5}{6}\\)', '\\(\\dfrac{3}{2}\\)', '\\(1\\)', '\\(\\dfrac{1}{2}\\)'], answer: 0, explanation: '\\(\\left[\\frac{x^3}{3}+\\frac{x^2}{2}\\right]_0^1=\\frac{1}{3}+\\frac{1}{2}=\\frac{5}{6}\\)' },
+      { type: 'fill', text: '\\( \\displaystyle\\int_0^2 x^2\\,dx = \\) ?（分数で答えよ → 分子のみ入力/3）', answer: '8', explanation: '\\(\\left[\\frac{x^3}{3}\\right]_0^2=\\frac{8}{3}\\)。分子は8' },
+      { type: 'choice', text: '\\(y=x^2\\) と \\(x\\) 軸、\\(x=0\\)、\\(x=3\\) で囲まれた面積は？', choices: ['\\(9\\)', '\\(27\\)', '\\(3\\)', '\\(18\\)'], answer: 0, explanation: '\\(\\int_0^3 x^2 dx=\\left[\\frac{x^3}{3}\\right]_0^3=9\\)' },
+    ]
+  }
+};
+
+// ===== RENDER ENGINE =====
+function renderMath(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el, {
+      delimiters: [
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+// ===== HOME PAGE =====
+function showHome() {
+  setActiveNav(null);
+  const topicList = [
+    {id:'linear', icon:'①', title:'一次方程式', desc:'方程式の基本', level:'中学1年'},
+    {id:'simultaneous', icon:'②', title:'連立方程式', desc:'2文字の方程式', level:'中学2年'},
+    {id:'quadratic-eq', icon:'③', title:'二次方程式', desc:'因数分解・解の公式', level:'中学3年'},
+    {id:'quadratic-fn', icon:'④', title:'二次関数', desc:'放物線とグラフ', level:'高校1年'},
+    {id:'trig', icon:'⑤', title:'三角関数', desc:'sin/cos/tanの基礎', level:'高校2年'},
+    {id:'sequence', icon:'⑥', title:'数列', desc:'等差・等比数列', level:'高校2年'},
+    {id:'diff', icon:'⑦', title:'微分', desc:'導関数・変化率', level:'高校3年'},
+    {id:'integral', icon:'⑧', title:'積分', desc:'面積・逆微分', level:'高校3年'},
+  ];
+  const cards = topicList.map(t => `
+    <div class="home-card" onclick="showTopic('${t.id}')">
+      <div class="hc-icon">${t.icon}</div>
+      <div class="hc-title">${t.title}</div>
+      <div class="hc-desc">${t.desc}</div>
+      <span class="hc-level">${t.level}</span>
+    </div>`).join('');
+  document.getElementById('main-content').innerHTML = `
+    <div class="hero">
+      <h2>📐 まなびの数学</h2>
+      <p>中学・高校の数学を無料で学べるサイトです。解説を読んで、練習問題で実力を試しましょう！</p>
+      <button class="hero-btn" onclick="showTopic('linear')">最初から始める →</button>
+    </div>
+    <div class="home-grid">${cards}</div>
+  `;
+  renderMath(document.getElementById('main-content'));
+}
+
+// ===== TOPIC PAGE =====
+function showTopic(tid) {
+  setActiveNav(tid);
+  const t = topics[tid];
+  if (!t) return;
+  const ts = getTS(tid);
+  const answered = Object.keys(ts.answered).length;
+  const pct = t.problems.length ? Math.round(answered / t.problems.length * 100) : 0;
+
+  const problemsHtml = t.problems.map((p, i) => buildProblem(tid, i, p)).join('');
+  const allDone = answered >= t.problems.length;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="breadcrumb">
+      <span onclick="showHome()">🏠 ホーム</span> &rsaquo; ${t.title}
+    </div>
+    <div class="topic-title">${t.icon} ${t.title}</div>
+    <div class="topic-meta">
+      <span class="badge badge-level">📘 ${t.level}</span>
+      <span class="badge badge-time">⏱ ${t.time}</span>
+      <span class="badge badge-q">📝 練習問題 ${t.problems.length}問</span>
+    </div>
+    ${t.content}
+    <div class="prog-box">
+      <div class="prog-label">
+        <span>練習問題の進捗</span>
+        <span id="prog-text-${tid}">${answered} / ${t.problems.length} 問 (${pct}%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill-${tid}" style="width:${pct}%"></div></div>
+    </div>
+    <div class="section">
+      <div class="section-title">📝 練習問題</div>
+      <div id="problems-${tid}">${problemsHtml}</div>
+      ${allDone ? buildScoreSummary(tid) : ''}
+    </div>
+  `;
+  renderMath(document.getElementById('main-content'));
+  drawGraph(tid);
+  restoreAnswers(tid);
+}
+
+function buildProblem(tid, i, p) {
+  if (p.type === 'choice') {
+    const choices = p.choices.map((c, ci) => `
+      <button class="choice-btn" id="choice-${tid}-${i}-${ci}" onclick="answerChoice('${tid}',${i},${ci})" disabled>
+        <span class="choice-marker">${String.fromCharCode(65+ci)}</span>
+        <span>${c}</span>
+      </button>`).join('');
+    return `
+      <div class="problem-card" id="pc-${tid}-${i}">
+        <div class="prob-num">問 ${i+1}</div>
+        <div class="prob-text">${p.text}</div>
+        <div class="choices" id="choices-${tid}-${i}">${choices}</div>
+        <div class="feedback" id="fb-${tid}-${i}"></div>
+        <button class="exp-toggle" id="expt-${tid}-${i}" onclick="toggleExp('${tid}',${i})" style="display:none">解説を見る</button>
+        <div class="exp-body" id="exp-${tid}-${i}">${p.explanation}</div>
+      </div>`;
+  } else {
+    return `
+      <div class="problem-card" id="pc-${tid}-${i}">
+        <div class="prob-num">問 ${i+1}</div>
+        <div class="prob-text">${p.text}</div>
+        <div class="ans-row">
+          <input type="text" class="ans-input" id="inp-${tid}-${i}" placeholder="答えを入力" oninput="clearFeedback('${tid}',${i})">
+          <button class="submit-btn" id="sub-${tid}-${i}" onclick="answerFill('${tid}',${i})">確認</button>
+        </div>
+        <div class="feedback" id="fb-${tid}-${i}"></div>
+        <button class="exp-toggle" id="expt-${tid}-${i}" onclick="toggleExp('${tid}',${i})" style="display:none">解説を見る</button>
+        <div class="exp-body" id="exp-${tid}-${i}">${p.explanation}</div>
+      </div>`;
+  }
+}
+
+function buildScoreSummary(tid) {
+  const ts = getTS(tid);
+  const correct = Object.values(ts.answered).filter(Boolean).length;
+  const total = topics[tid].problems.length;
+  const pct = Math.round(correct / total * 100);
+  const emoji = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪';
+  const msg = pct >= 80 ? 'すばらしい！' : pct >= 50 ? 'もう少し！' : 'もう一度挑戦！';
+  return `
+    <div class="score-sum" id="score-sum-${tid}">
+      <div class="score-emoji">${emoji}</div>
+      <div class="score-num">${correct} / ${total}</div>
+      <div class="score-lbl">${msg}（正答率 ${pct}%）</div>
+      <button class="retry-btn" onclick="retryTopic('${tid}')">もう一度挑戦する</button>
+    </div>`;
+}
+
+// ===== ANSWERS =====
+function enableChoices(tid, i) {
+  const p = topics[tid].problems[i];
+  p.choices.forEach((_, ci) => {
+    const btn = document.getElementById(`choice-${tid}-${i}-${ci}`);
+    if (btn) btn.disabled = false;
+  });
+}
+
+function restoreAnswers(tid) {
+  const t = topics[tid];
+  t.problems.forEach((p, i) => {
+    if (p.type === 'choice') enableChoices(tid, i);
+    const ts = getTS(tid);
+    if (ts.answered[i] !== undefined) {
+      // already answered — restore state
+      if (p.type === 'fill') {
+        const inp = document.getElementById(`inp-${tid}-${i}`);
+        if (inp) inp.disabled = true;
+        const sub = document.getElementById(`sub-${tid}-${i}`);
+        if (sub) sub.disabled = true;
+      }
+    }
+  });
+}
+
+function answerChoice(tid, qi, ci) {
+  const p = topics[tid].problems[qi];
+  const correct = ci === p.answer;
+  const ts = getTS(tid);
+  if (ts.answered[qi] !== undefined) return;
+  ts.answered[qi] = correct;
+  if (correct) { state.correctTotal++; }
+  state.attemptTotal++;
+  updateHeader();
+  updateProgress(tid);
+
+  // style buttons
+  p.choices.forEach((_, bi) => {
+    const btn = document.getElementById(`choice-${tid}-${qi}-${bi}`);
+    if (btn) {
+      btn.disabled = true;
+      if (bi === ci && correct) btn.classList.add('sel-ok');
+      else if (bi === ci && !correct) btn.classList.add('sel-ng');
+      else if (bi === p.answer) btn.classList.add('show-ok');
+    }
+  });
+  showFeedback(tid, qi, correct);
+  checkTopicDone(tid);
+}
+
+function answerFill(tid, qi) {
+  const p = topics[tid].problems[qi];
+  const inp = document.getElementById(`inp-${tid}-${qi}`);
+  const val = (inp.value || '').trim();
+  const correct = val === String(p.answer).trim();
+  const ts = getTS(tid);
+  if (ts.answered[qi] !== undefined) return;
+  ts.answered[qi] = correct;
+  if (correct) { state.correctTotal++; }
+  state.attemptTotal++;
+  updateHeader();
+
+  inp.disabled = true;
+  inp.classList.add(correct ? 'ok' : 'ng');
+  document.getElementById(`sub-${tid}-${qi}`).disabled = true;
+  updateProgress(tid);
+  showFeedback(tid, qi, correct);
+  checkTopicDone(tid);
+}
+
+function clearFeedback(tid, qi) {
+  // only before answering
+  const ts = getTS(tid);
+  if (ts.answered[qi] === undefined) {
+    document.getElementById(`fb-${tid}-${qi}`).textContent = '';
+  }
+}
+
+function showFeedback(tid, qi, correct) {
+  const fb = document.getElementById(`fb-${tid}-${qi}`);
+  if (fb) {
+    fb.textContent = correct ? '✅ 正解！' : '❌ 不正解';
+    fb.className = 'feedback ' + (correct ? 'ok' : 'ng');
+  }
+  const card = document.getElementById(`pc-${tid}-${qi}`);
+  if (card) { card.classList.add(correct ? 'correct' : 'wrong'); }
+  const expt = document.getElementById(`expt-${tid}-${qi}`);
+  if (expt) expt.style.display = 'inline';
+  const exp = document.getElementById(`exp-${tid}-${qi}`);
+  if (exp) renderMath(exp);
+}
+
+function toggleExp(tid, qi) {
+  const exp = document.getElementById(`exp-${tid}-${qi}`);
+  const btn = document.getElementById(`expt-${tid}-${qi}`);
+  if (!exp) return;
+  exp.classList.toggle('on');
+  btn.textContent = exp.classList.contains('on') ? '解説を閉じる' : '解説を見る';
+}
+
+function updateProgress(tid) {
+  const t = topics[tid];
+  const ts = getTS(tid);
+  const answered = Object.keys(ts.answered).length;
+  const pct = t.problems.length ? Math.round(answered / t.problems.length * 100) : 0;
+  const fill = document.getElementById(`prog-fill-${tid}`);
+  const txt = document.getElementById(`prog-text-${tid}`);
+  if (fill) fill.style.width = pct + '%';
+  if (txt) txt.textContent = `${answered} / ${t.problems.length} 問 (${pct}%)`;
+}
+
+function checkTopicDone(tid) {
+  const t = topics[tid];
+  const ts = getTS(tid);
+  const answered = Object.keys(ts.answered).length;
+  if (answered >= t.problems.length) {
+    // show score summary
+    const container = document.getElementById(`problems-${tid}`);
+    if (container && !document.getElementById(`score-sum-${tid}`)) {
+      container.insertAdjacentHTML('afterend', buildScoreSummary(tid));
+      renderMath(document.getElementById(`score-sum-${tid}`));
+    }
+    // mark done in sidebar
+    const doneEl = document.getElementById(`done-${tid}`);
+    if (doneEl) doneEl.style.display = 'inline';
+  }
+}
+
+function retryTopic(tid) {
+  // reset state for this topic
+  state.topicState[tid] = { answered: {} };
+  showTopic(tid);
+}
+
+// ===== SIDEBAR NAV =====
+function setActiveNav(tid) {
+  document.querySelectorAll('.sb-item').forEach(el => el.classList.remove('active'));
+  if (tid) {
+    const nav = document.getElementById(`nav-${tid}`);
+    if (nav) nav.classList.add('active');
+  }
+}
+
+// ===== GRAPH =====
+function drawGraph(tid) {
+  if (tid !== 'quadratic-fn') return;
+  const canvas = document.getElementById('graph-qfn');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // coordinate system
+  const ox = W / 2, oy = H / 2 + 40;
+  const scale = 40;
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 0, W, H);
+
+  // grid
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += scale) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += scale) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // axes
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+
+  // axis labels
+  ctx.fillStyle = '#64748b';
+  ctx.font = '11px sans-serif';
+  ctx.fillText('x', W - 14, oy - 6);
+  ctx.fillText('y', ox + 6, 14);
+  for (let i = -4; i <= 4; i++) {
+    if (i === 0) continue;
+    ctx.fillText(i, ox + i * scale - 4, oy + 14);
+  }
+  for (let i = -2; i <= 4; i++) {
+    if (i === 0) continue;
+    ctx.fillText(i, ox + 4, oy - i * scale + 4);
+  }
+
+  // plot y = (x-2)^2 + 3
+  ctx.strokeStyle = '#4f46e5';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let first = true;
+  for (let px = 0; px <= W; px++) {
+    const xVal = (px - ox) / scale;
+    const yVal = Math.pow(xVal - 2, 2) + 3;
+    const py = oy - yVal * scale;
+    if (py < -20 || py > H + 20) { first = true; continue; }
+    if (first) { ctx.moveTo(px, py); first = false; }
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // vertex
+  const vx = ox + 2 * scale;
+  const vy = oy - 3 * scale;
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath(); ctx.arc(vx, vy, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ef4444';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText('頂点(2, 3)', vx + 8, vy - 6);
+
+  // axis of symmetry
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(vx, H); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#b45309';
+  ctx.font = '11px sans-serif';
+  ctx.fillText('x=2', vx + 4, 16);
+}
+
+// ===== INIT =====
+showHome();
+</script>
+</body>
+</html>
